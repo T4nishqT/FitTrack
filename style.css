@@ -1,0 +1,218 @@
+/* ================================
+   GLOBAL THEME VARIABLES
+================================ */
+:root{
+  --bg: #e8ecf7;
+  --card: rgba(255,255,255,0.65);
+  --text: #1c2434;
+  --muted: #5f6b84;
+  --accent: #2563eb;
+  --glass-border: rgba(255,255,255,0.45);
+  --shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* Dark Theme */
+body.dark{
+  --bg: #060b18;
+  --card: rgba(15,20,35,0.55);
+  --text: #e3ebff;
+  --muted: #9fb3da;
+  --accent: #60a5fa;
+  --glass-border: rgba(255,255,255,0.12);
+  --shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* Smooth Animations */
+*{
+  transition: background .25s ease, color .25s ease, border .25s ease;
+}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  background-image: linear-gradient(135deg, #e8ecf7 0%, #dfe6ff 45%, #e8ecf7 100%);
+}
+body.dark{
+  background-image: linear-gradient(135deg, #0b1022 0%, #0e152b 50%, #060b18 100%);
+}
+
+/* ================================
+   TOP BAR
+================================ */
+.topbar{
+  position:sticky;
+  top:0;
+  backdrop-filter: blur(12px);
+  background: var(--card);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 16px 22px;
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  box-shadow: var(--shadow);
+  z-index: 30;
+  border-radius: 0 0 14px 14px;
+}
+
+.topbar h1{
+  margin:0;
+  font-size:20px;
+  letter-spacing:0.4px;
+}
+
+/* Theme Button */
+.theme-btn{
+  padding:8px 14px;
+  border-radius:10px;
+  border:1px solid var(--glass-border);
+  background:rgba(255,255,255,0.25);
+  cursor:pointer;
+  backdrop-filter:blur(12px);
+  font-size:14px;
+  transition: transform .2s ease;
+}
+.theme-btn:hover{
+  transform: scale(1.05);
+}
+
+/* ================================
+   MAIN LAYOUT GRID
+================================ */
+.container{
+  width:94%;
+  max-width:1000px;
+  margin:24px auto;
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:22px;
+}
+
+/* ================================
+   FORM CARD
+================================ */
+.form, .result, .chart-card{
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+/* Inputs */
+label{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:6px;
+  display:block;
+}
+input, select{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,0.08);
+  font-size:14px;
+  backdrop-filter:blur(10px);
+  background:rgba(255,255,255,0.55);
+}
+body.dark input, body.dark select{
+  background:rgba(20,25,40,0.55);
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+/* Two-column rows */
+.row.two{
+  display:flex;
+  gap:12px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+.calc-btn{
+  border:none;
+  padding:11px 18px;
+  background:var(--accent);
+  color:white;
+  font-weight:500;
+  border-radius:12px;
+  cursor:pointer;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.calc-btn:hover{
+  transform: translateY(-2px);
+  opacity:0.95;
+}
+
+/* ================================
+   RESULT PANEL
+================================ */
+.result h2{
+  margin-top:0;
+  margin-bottom:12px;
+}
+
+.food-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+
+.food-pill{
+  padding:8px 14px;
+  background:rgba(120,145,255,0.15);
+  border-radius:999px;
+  font-size:13px;
+  color:#1e2a78;
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(120,145,255,0.25);
+  transition: transform .2s ease, background .2s ease;
+}
+.food-pill:hover{
+  transform: scale(1.06);
+  background:rgba(120,145,255,0.28);
+}
+
+body.dark .food-pill{
+  background:rgba(80,110,255,0.15);
+  color:#dbe4ff;
+  border:1px solid rgba(150,170,255,0.2);
+}
+body.dark .food-pill:hover{
+  background:rgba(80,110,255,0.3);
+}
+
+/* ================================
+   CHART CARD (right side)
+================================ */
+.chart-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+/* ================================
+   FOOTER
+================================ */
+.footer{
+  max-width:980px;
+  margin:10px auto 35px;
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media(max-width:900px){
+  .container{
+    grid-template-columns:1fr;
+  }
+  .chart-card{
+    order:3;
+  }
+}
